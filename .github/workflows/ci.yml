@@ -34,7 +34,7 @@ jobs:
         working-directory: ./todo-app
         run: python -m pytest -v
 
- build:
+  build:
     name: Build Docker Image
     runs-on: ubuntu-latest
     needs: test
