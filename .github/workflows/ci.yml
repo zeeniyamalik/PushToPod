@@ -32,4 +32,4 @@ jobs:
 
       - name: Run tests
         working-directory: ./todo-app
-        run: pytest -v
+        run: python -m pytest -v
