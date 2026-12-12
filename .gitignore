@@ -6,12 +6,4 @@ __pycache__/
 .env
 .env.*
 !.env.example
-.DS_Store.venv/
-venv/
-__pycache__/
-*.pyc
-.pytest_cache/
-.env
-.env.*
-!.env.example
-.git/
+.DS_Store
