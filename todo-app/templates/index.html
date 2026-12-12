@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PushToPod To Do</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>PushToPod To Do</h1>
+      <span class="version-label">Version: <strong id="app-version">loading...</strong></span>
+    </header>
+
+    <form id="todo-form">
+      <label class="visually-hidden" for="todo-title">New to do</label>
+      <input id="todo-title" name="title" type="text" placeholder="What needs doing?" required>
+      <button type="submit">Add</button>
+    </form>
+
+    <p id="message" role="status" aria-live="polite"></p>
+    <ul id="todo-list" aria-label="To do list"></ul>
+  </main>
+</body>
+</html>
