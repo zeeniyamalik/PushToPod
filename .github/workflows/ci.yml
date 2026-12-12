@@ -33,3 +33,15 @@ jobs:
       - name: Run tests
         working-directory: ./todo-app
         run: python -m pytest -v
+
+ build:
+    name: Build Docker Image
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: Build Docker image
+        run: docker build -t pushtopod:${{ github.sha }} todo-app
+      - name: Show the image
+        run: docker images pushtopod
