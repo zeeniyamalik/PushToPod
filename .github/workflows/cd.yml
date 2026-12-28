@@ -15,12 +15,17 @@ permissions:
 jobs:
   deploy:
     name: Deploy to Local Kubernetes
+
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.event == 'push'
 
     runs-on: [self-hosted, Windows, X64]
+
+    defaults:
+      run:
+        shell: cmd
 
     steps:
       - name: Checkout repository
@@ -52,7 +57,7 @@ jobs:
           ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
           IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
         run: |
-          docker pull "$env:ECR_REGISTRY/$env:ECR_REPOSITORY:$env:IMAGE_TAG"
+          docker pull "%ECR_REGISTRY%/%ECR_REPOSITORY%:%IMAGE_TAG%"
 
       - name: Load image into KIND
         env:
@@ -60,7 +65,7 @@ jobs:
           ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
           IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
         run: |
-          kind load docker-image "$env:ECR_REGISTRY/$env:ECR_REPOSITORY:$env:IMAGE_TAG" --name pushtopod
+          kind load docker-image "%ECR_REGISTRY%/%ECR_REPOSITORY%:%IMAGE_TAG%" --name pushtopod
 
       - name: Apply Kubernetes manifests
         run: |
@@ -72,7 +77,7 @@ jobs:
           ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
           IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
         run: |
-          kubectl set image deployment/pushtopod pushtopod="$env:ECR_REGISTRY/$env:ECR_REPOSITORY:$env:IMAGE_TAG"
+          kubectl set image deployment/pushtopod pushtopod="%ECR_REGISTRY%/%ECR_REPOSITORY%:%IMAGE_TAG%"
 
       - name: Verify Kubernetes rollout
         run: |
